@@ -1,0 +1,334 @@
+:root {
+  --primary: #0065ff;
+  --primary-dark: #0747a6;
+  --primary-light: #e0f2fe;
+  --navy: #172b4d;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --input-bg: #f8fafc;
+  --danger: #dc2626;
+  --success: #059669;
+}
+
+body.dark-mode {
+  --primary: #38bdf8;
+  --primary-dark: #7dd3fc;
+  --primary-light: rgba(56, 189, 248, 0.16);
+  --navy: #f1f5f9;
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-alt: #0f172a;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --border: #334155;
+  --input-bg: #0f172a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.app-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 20px;
+  min-height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.12rem;
+  color: var(--navy);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.app-brand-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #0065ff;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.app-nav-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.app-nav-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  padding: 8px 13px;
+  border-radius: 9px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.18s;
+}
+.tab-btn:hover {
+  background: var(--primary-light);
+  color: var(--navy);
+}
+.tab-btn.active {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+
+.app-user-box {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.btn-theme-toggle,
+.btn-backup-tool {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 6px 11px;
+  border-radius: 99px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.18s;
+  white-space: nowrap;
+}
+.btn-theme-toggle:hover,
+.btn-backup-tool:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.user-chip {
+  background: var(--surface-alt);
+  color: var(--navy);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  max-width: 190px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn-logout {
+  background: rgba(220, 38, 38, 0.14);
+  color: var(--danger);
+  border: none;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-logout:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+.app-main {
+  padding: 16px 22px 28px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.app-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.summary-pill-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+}
+.summary-pill-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: 0 8px 20px rgba(0, 101, 255, 0.08);
+}
+
+.summary-pill-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.summary-pill-info {
+  min-width: 0;
+}
+.summary-pill-info small {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.summary-pill-info strong {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.module-view {
+  display: none;
+}
+.module-view.active {
+  display: block;
+}
+
+.quick-amt-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: -4px 0 14px;
+}
+
+.quick-amt-chip {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--navy);
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.quick-amt-chip:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+
+.fin-edit-banner {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+.fin-edit-banner.show {
+  display: flex;
+}
+
+.btn-tx-edit {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--primary);
+  padding: 4px 8px;
+  border-radius: 7px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-tx-edit:hover {
+  border-color: var(--primary);
+}
+
+@media (max-width: 1020px) {
+  .app-summary-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .app-nav-tabs {
+    order: 3;
+    width: 100%;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 600px) {
+  .app-navbar {
+    padding: 8px 12px;
+  }
+  .app-main {
+    padding: 12px 12px 24px;
+  }
+  .user-chip {
+    display: none;
+  }
+  .app-summary-strip {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .summary-pill-card {
+    padding: 10px;
+    gap: 8px;
+  }
+  .summary-pill-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 1.05rem;
+  }
+}

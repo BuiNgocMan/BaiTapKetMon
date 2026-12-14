@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyLife Manager — Quản Lý Cuộc Sống Cá Nhân</title>
+    <link rel="stylesheet" href="shared/landing.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-left">
+        <a href="index.html" class="brand">
+          <span class="brand-icon">M</span>
+          <div>
+            <small>BÙI NGỌC MẪN</small>
+            <strong>MyLife</strong>
+          </div>
+        </a>
+        <nav class="nav-menu">
+          <a href="#features">Tính năng</a>
+          <a href="#schedule-sec">Lịch trình</a>
+          <a href="#finance-sec">Sổ thu chi</a>
+          <a href="#moments-sec">Khoảnh khắc</a>
+          <a href="#capsule-sec">Thư tương lai</a>
+        </nav>
+      </div>
+      <div class="nav-right">
+        <a href="auth/login.html" class="btn-login-link">Đăng nhập</a>
+        <a href="auth/register.html" class="btn-signup-solid">Đăng ký miễn phí</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1>Quản lý cuộc sống cá nhân thông minh cùng MyLife</h1>
+          <div class="hero-divider"></div>
+          <p>
+            Nắm trọn lịch trình học tập, kiểm soát thu chi hàng ngày, lưu giữ
+            khoảnh khắc đáng nhớ và gửi những bức thư bí mật cho chính mình
+            trong tương lai — tất cả trên một nền tảng duy nhất.
+          </p>
+          <a href="auth/register.html" class="btn-start-outline">Bắt đầu</a>
+        </div>
+
+        <div class="hero-mockup">
+          <div class="mock-cal-header">
+            <span>Tháng 12, 2026</span>
+            <span class="mock-dots">● ● ●</span>
+          </div>
+          <div class="mock-cal-grid">
+            <div class="mock-day">
+              <small>T2</small><b>14</b>
+              <div class="mock-bar bar-blue">Học Lập trình Web</div>
+            </div>
+            <div class="mock-day">
+              <small>T3</small><b>15</b>
+              <div class="mock-bar bar-pink">Nộp báo cáo cuối kỳ</div>
+            </div>
+            <div class="mock-day">
+              <small>T4</small><b>16</b>
+              <div class="mock-bar bar-green">Họp nhóm đồ án</div>
+            </div>
+            <div class="mock-day">
+              <small>T5</small><b>17</b>
+              <div class="mock-bar bar-orange">Tổng kết thu chi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="gradient-banner">
+      <div class="container">
+        <h2>Luôn chủ động với mọi kế hoạch đang chờ đợi phía trước</h2>
+        <p>
+          Từ thời khóa biểu hàng tuần, dòng tiền thu chi mỗi ngày cho đến những
+          kỷ niệm đáng nhớ, MyLife Manager giúp bạn sắp xếp cuộc sống rõ ràng và
+          khoa học hơn bao giờ hết.
+        </p>
+      </div>
+    </section>
+
+    <main class="features-wrapper">
+      <section id="schedule-sec" class="feature-row container">
+        <div class="feature-text">
+          <h3>Sắp xếp lịch trình &amp; thời khóa biểu chuẩn Google Calendar</h3>
+          <p>
+            Dễ dàng lên lịch học tập, deadline bài tập và công việc cá nhân theo
+            dạng lưới lịch tháng, tuần và danh sách trực quan. Tự do tạo nhóm lịch
+            và phối màu theo ý thích để không bao giờ bỏ lỡ cột mốc quan trọng.
+          </p>
+        </div>
+        <div class="feature-visual visual-card-cal">
+          <div class="v-badge">📅 Lịch trình cá nhân</div>
+          <div class="v-item">
+            <span class="dot blue"></span> 08:00 — Lập trình Web (Phòng A302)
+          </div>
+          <div class="v-item">
+            <span class="dot orange"></span> 14:00 — Hoàn thiện giao diện MyLife
+          </div>
+          <div class="v-item">
+            <span class="dot green"></span> 19:30 — Ôn tập kiểm tra cuối kỳ
+          </div>
+        </div>
+      </section>
+
+      <section id="finance-sec" class="feature-row reverse container">
+        <div class="feature-text">
+          <h3>Kiểm soát tài chính trực quan như ứng dụng Sổ Thu Chi</h3>
+          <p>
+            Ghi chép nhanh khoản thu và khoản chi chỉ với một chạm qua hệ thống
+            danh mục icon sinh động. Tự do tạo mới, đổi màu hoặc xóa danh mục riêng
+            và theo dõi biểu đồ báo cáo tức thì theo từng tháng, năm.
+          </p>
+        </div>
+        <div class="feature-visual visual-card-fin">
+          <div class="v-badge orange">🐷 Sổ Thu Chi Cá Nhân</div>
+          <div class="v-fin-icons">
+            <span>🍜 Ăn uống</span><span>🧋 Cafe</span><span>⛽ Đi lại</span>
+            <span>📚 Học tập</span><span>💼 Lương</span><span>🎁 Thưởng</span>
+          </div>
+          <div class="v-fin-total">
+            Số dư hiện tại: <strong>+2.955.000 đ</strong>
+          </div>
+        </div>
+      </section>
+
+      <section id="moments-sec" class="feature-row container">
+        <div class="feature-text">
+          <h3>Lưu giữ Khoảnh Khắc đáng nhớ — Công khai hoặc Chỉ mình tôi</h3>
+          <p>
+            Tải lên những bức ảnh đẹp kèm cảm xúc, tùy chỉnh ảnh đại diện và ảnh bìa
+            trang cá nhân. Chuyển đổi linh hoạt giữa chế độ cuộn bài kiểu Facebook
+            và lưới ảnh gọn đẹp, cùng tương tác thả cảm xúc và bình luận công khai.
+          </p>
+        </div>
+        <div class="feature-visual visual-card-moment">
+          <div class="v-badge">📸 Khoảnh khắc • 🌍 Công khai / 🔒 Riêng tư</div>
+          <div class="v-moment-box">
+            <div class="v-moment-tag">🌍 Bùi Ngọc Mẫn • Hôm nay</div>
+            <div class="v-moment-cap">Hoàn thành bài cuối kỳ thật trọn vẹn ✨</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="capsule-sec" class="feature-row reverse container">
+        <div class="feature-text">
+          <h3>Gửi bức thư ẩn cho chính bạn trong tương lai</h3>
+          <p>
+            Viết lại mục tiêu, ước mơ hoặc lời nhắn nhủ cho bản thân và chọn
+            ngày mở khóa. Bức thư sẽ được niêm phong bí mật và chỉ mở ra khi đến
+            đúng cột mốc thời gian bạn hẹn.
+          </p>
+        </div>
+        <div class="feature-visual visual-card-cap">
+          <div class="v-badge">💌 Hộp Thư Thời Gian</div>
+          <p style="font-weight: 700; color: #0369a1">🔒 Gửi tôi của năm 2027</p>
+          <p style="font-size: 0.86rem; color: #64748b; margin-top: 4px">
+            Nội dung đang được niêm phong • Mở khóa ngày 01/06/2027
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <section class="gradient-banner cta-banner">
+      <div class="container">
+        <h2>Sắp xếp cuộc sống khoa học hơn mỗi ngày</h2>
+        <p>
+          Hãy tạo tài khoản miễn phí bằng Gmail và bắt đầu trải nghiệm ngay hôm nay
+        </p>
+        <a href="auth/register.html" class="btn-cta-white">Bắt đầu</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="brand white">
+            <span class="brand-icon">M</span>
+            <div>
+              <small>BÙI NGỌC MẪN</small>
+              <strong>MyLife</strong>
+            </div>
+          </div>
+          <a href="auth/login.html" class="footer-login-link">Đăng nhập</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Tìm hiểu về MyLife</h4>
+          <p>
+            Website quản lý cuộc sống cá nhân: Lịch trình, Thu chi, Khoảnh khắc
+            và Thư tương lai.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Thông tin sinh viên</h4>
+          <p>
+            Bùi Ngọc Mẫn<br />MSSV: 241A010883<br />Lớp: 261INT440709 — CNTT
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Liên hệ hỗ trợ</h4>
+          <p>Điện thoại: 0963838016<br />Email: manhoctap2005@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <div>
+          🌐 Tiếng Việt &nbsp;•&nbsp; Bản quyền © 2026 MyLife Manager — Bùi Ngọc Mẫn
+        </div>
+        <div>
+          <a href="admin/admin-login.html" class="admin-portal-link">
+            🛡️ Cổng Quản trị viên (Admin)
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="shared/storage.js"></script>
+  </body>
+</html>

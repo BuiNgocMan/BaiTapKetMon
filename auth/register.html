@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng Ký Tài Khoản — MyLife Manager</title>
+    <link rel="stylesheet" href="auth.css" />
+  </head>
+  <body>
+    <div class="split-page">
+      <!-- Nửa trái: Giới thiệu thương hiệu & tính năng -->
+      <aside class="brand-panel">
+        <a href="../index.html" class="brand-top">
+          <div class="brand-logo-box">M</div>
+          <div>
+            <small>MYLIFE MANAGER</small>
+            <strong>Quản Lý Cuộc Sống</strong>
+          </div>
+        </a>
+
+        <div class="brand-content">
+          <span class="brand-tag">🚀 Bắt đầu miễn phí chỉ trong 30 giây</span>
+          <h2>Sắp xếp cuộc sống khoa học hơn ngay hôm nay</h2>
+          <p>
+            Tạo tài khoản bằng Gmail cá nhân để đồng bộ toàn bộ thời khóa biểu,
+            sổ thu chi, khoảnh khắc ảnh và hộp thư thời gian.
+          </p>
+
+          <div class="feature-pills">
+            <div class="f-pill">
+              <span>📅</span>
+              <strong>Lịch trình thông minh</strong>
+              <small>Không bao giờ bỏ lỡ deadline &amp; lịch học</small>
+            </div>
+            <div class="f-pill">
+              <span>🐷</span>
+              <strong>Sổ Thu Chi cá nhân</strong>
+              <small>Tự do tạo danh mục chi tiêu theo ý muốn</small>
+            </div>
+            <div class="f-pill">
+              <span>📸</span>
+              <strong>Khoảnh khắc</strong>
+              <small>Lưu giữ kỷ niệm kèm thời gian cụ thể</small>
+            </div>
+            <div class="f-pill">
+              <span>💌</span>
+              <strong>Thư gửi tương lai</strong>
+              <small>Gửi thông điệp bí mật cho chính bạn</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="brand-footer">
+          🔒 Cam kết bảo mật thông tin cá nhân • Sinh viên: Bùi Ngọc Mẫn
+          (241A010883)
+        </div>
+      </aside>
+
+      <!-- Nửa phải: Form Đăng ký -->
+      <main class="form-panel">
+        <div class="form-box">
+          <div class="auth-header">
+            <h1>Tạo Tài Khoản Mới</h1>
+            <p>Điền thông tin bên dưới để đăng ký bằng Gmail</p>
+          </div>
+
+          <div id="regSuccess" class="success-msg"></div>
+
+          <form id="registerForm" novalidate>
+            <div class="form-group">
+              <label for="regName">Họ và tên</label>
+              <input
+                type="text"
+                id="regName"
+                placeholder="VD: Bùi Ngọc Mẫn"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="regEmail">Địa chỉ Gmail (@gmail.com)</label>
+              <input
+                type="email"
+                id="regEmail"
+                placeholder="tenban@gmail.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="regPassword">Mật khẩu</label>
+              <input
+                type="password"
+                id="regPassword"
+                placeholder="Nhập mật khẩu mạnh..."
+                required
+              />
+            </div>
+
+            <ul class="pw-rules">
+              <li id="ruleLength">○ Tối thiểu 8 ký tự</li>
+              <li id="ruleLetter">○ Có chứa chữ cái (a-z, A-Z)</li>
+              <li id="ruleNumber">○ Có chứa chữ số (0-9)</li>
+              <li id="ruleSpecial">
+                ○ Có chứa ký tự đặc biệt (@, #, $, !, %, &amp;...)
+              </li>
+            </ul>
+
+            <div class="form-group">
+              <label for="regConfirm">Xác nhận lại mật khẩu</label>
+              <input
+                type="password"
+                id="regConfirm"
+                placeholder="Nhập lại mật khẩu ở trên..."
+                required
+              />
+            </div>
+
+            <div id="regError" class="error-msg"></div>
+            <button type="submit" class="btn btn-primary">
+              Đăng ký tài khoản
+            </button>
+          </form>
+
+          <div class="auth-footer">
+            Đã có tài khoản? <a href="login.html">Đăng nhập ngay</a>
+          </div>
+          <div class="portal-switch" style="justify-content: center">
+            <a href="../index.html">← Quay về Trang chủ giới thiệu</a>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="../shared/storage.js"></script>
+    <script src="auth-user.js"></script>
+  </body>
+</html>

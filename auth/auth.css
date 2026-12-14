@@ -1,0 +1,450 @@
+:root {
+  --primary: #0065ff;
+  --primary-dark: #0747a6;
+  --primary-light: #e0f2fe;
+  --navy: #172b4d;
+  --surface: #ffffff;
+  --text: #172b4d;
+  --muted: #505f79;
+  --border: #cbd5e1;
+  --danger: #dc2626;
+  --success: #059669;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ===== BỐ CỤC CHIA ĐÔI MÀN HÌNH (SPLIT-SCREEN THƯƠNG MẠI) ===== */
+.split-page {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+/* Cột trái: Showcase Thương hiệu */
+.brand-panel {
+  position: relative;
+  background: linear-gradient(145deg, #0747a6 0%, #0065ff 52%, #0ea5e9 100%);
+  color: #ffffff;
+  padding: 48px 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+/* Họa tiết vòng tròn mờ tạo chiều sâu */
+.brand-panel::before,
+.brand-panel::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+.brand-panel::before {
+  width: 340px;
+  height: 340px;
+  top: -90px;
+  right: -90px;
+}
+.brand-panel::after {
+  width: 260px;
+  height: 260px;
+  bottom: -70px;
+  left: -70px;
+}
+
+.brand-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #ffffff;
+}
+.brand-logo-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--primary);
+  font-weight: 900;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.brand-top strong {
+  font-size: 1.3rem;
+  display: block;
+  line-height: 1.1;
+}
+.brand-top small {
+  font-size: 0.72rem;
+  opacity: 0.85;
+  letter-spacing: 0.6px;
+}
+
+.brand-content {
+  position: relative;
+  z-index: 2;
+  margin: 32px 0;
+}
+.brand-tag {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 5px 14px;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.brand-content h2 {
+  font-size: 2rem;
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+.brand-content p {
+  font-size: 0.98rem;
+  opacity: 0.92;
+  line-height: 1.6;
+  margin-bottom: 26px;
+  max-width: 480px;
+}
+
+.feature-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.f-pill {
+  background: rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  padding: 14px;
+}
+.f-pill span {
+  font-size: 1.3rem;
+  display: block;
+  margin-bottom: 4px;
+}
+.f-pill strong {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+}
+.f-pill small {
+  font-size: 0.78rem;
+  opacity: 0.88;
+  display: block;
+  line-height: 1.4;
+}
+
+.brand-footer {
+  position: relative;
+  z-index: 2;
+  font-size: 0.82rem;
+  opacity: 0.85;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 16px;
+}
+
+/* Cột phải: Khu vực Form */
+.form-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 36px 28px;
+  background: #f8fafc;
+}
+
+.form-box {
+  width: 100%;
+  max-width: 430px;
+  background: #ffffff;
+  padding: 34px 30px;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+}
+
+.auth-header {
+  margin-bottom: 22px;
+}
+.auth-header h1 {
+  font-size: 1.6rem;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.auth-header p {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+.form-group label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: var(--navy);
+}
+.form-group input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.94rem;
+  background: #f8fafc;
+  transition: 0.2s;
+}
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(0, 101, 255, 0.12);
+}
+
+.pw-rules {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 6px 0 14px;
+  font-size: 0.8rem;
+}
+.pw-rules li {
+  list-style: none;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.pw-rules li.valid {
+  color: var(--success);
+  font-weight: 700;
+}
+
+.error-msg {
+  color: var(--danger);
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  min-height: 18px;
+}
+.success-msg {
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+  display: none;
+}
+
+.btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+.btn-admin {
+  background: #0f172a;
+  color: #fff;
+}
+.btn-admin:hover {
+  background: #334155;
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.auth-footer a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+.portal-switch {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed #e2e8f0;
+  font-size: 0.82rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.portal-switch a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+}
+.portal-switch a:hover {
+  color: var(--primary);
+}
+
+/* ===== CỔNG ADMIN & DASHBOARD (GIỮ NGUYÊN ĐỂ ADMIN KHÔNG BỊ LỖI) ===== */
+.page-admin-auth {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.page-admin-auth .auth-card {
+  background: #fff;
+  width: 100%;
+  max-width: 440px;
+  padding: 32px 28px;
+  border-radius: 18px;
+  border-top: 5px solid #f59e0b;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+.badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.badge-admin {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.topbar {
+  background: #fff;
+  border-bottom: 1.5px solid #e2e8f0;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.topbar-admin {
+  background: #0f172a;
+  color: #fff;
+  border-bottom: none;
+}
+.container {
+  max-width: 1100px;
+  margin: 28px auto;
+  padding: 0 20px;
+}
+.card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  margin-bottom: 20px;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.stat-box {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px;
+}
+.stat-box span {
+  font-size: 0.84rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.stat-box h2 {
+  font-size: 1.8rem;
+  margin-top: 4px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+th,
+td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+th {
+  background: #f8fafc;
+  font-weight: 700;
+}
+.btn-sm {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-lock {
+  background: #fef3c7;
+  color: #b45309;
+}
+.btn-del {
+  background: #fee2e2;
+  color: #dc2626;
+}
+.btn-logout {
+  background: #ef4444;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .split-page {
+    grid-template-columns: 1fr;
+  }
+  .brand-panel {
+    padding: 28px 24px;
+  }
+  .feature-pills {
+    display: none;
+  }
+}

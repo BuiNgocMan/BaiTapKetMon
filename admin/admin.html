@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard — MyLife Manager</title>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <div class="dashboard-shell">
+      <aside class="sidebar">
+        <div>
+          <div class="sidebar-brand">
+            <div class="admin-logo-box">M</div>
+            <div>
+              <strong style="display: block; font-size: 1.05rem"
+                >MyLife Admin</strong
+              >
+              <small
+                style="color: #fbbf24; font-size: 0.72rem; font-weight: 700"
+                >CONTROL CENTER</small
+              >
+            </div>
+          </div>
+
+          <nav class="sidebar-nav">
+            <button
+              class="side-btn active"
+              onclick="switchAdminTab('overview', this)"
+            >
+              📊 Tổng quan hệ thống
+            </button>
+            <button class="side-btn" onclick="switchAdminTab('users', this)">
+              👥 Quản lý người dùng
+            </button>
+            <button class="side-btn" onclick="switchAdminTab('moments', this)">
+              📸 Kiểm duyệt Công khai
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="admin-profile-mini">
+            <span>Đang đăng nhập:</span>
+            <strong id="adminNameDisplay">Quản Trị Viên</strong>
+          </div>
+          <button class="btn-logout-full" onclick="adminLogout()">
+            Đăng xuất Admin
+          </button>
+        </div>
+      </aside>
+
+      <main class="dash-main">
+        <section id="tab-overview" class="admin-tab-panel active">
+          <div class="dash-header">
+            <div>
+              <h1>Tổng Quan Hệ Thống</h1>
+              <p>
+                Theo dõi số lượng tài khoản hoạt động và nội dung chia sẻ công
+                khai.
+              </p>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="adminStats"></div>
+
+          <div class="panel-card">
+            <h2 style="font-size: 1.15rem; margin-bottom: 14px">
+              Người dùng đăng ký gần đây
+            </h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Họ tên</th>
+                    <th>Gmail</th>
+                    <th>Trạng thái</th>
+                    <th>Ngày đăng ký</th>
+                  </tr>
+                </thead>
+                <tbody id="recentUsersTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-users" class="admin-tab-panel">
+          <div class="dash-header">
+            <div>
+              <h1>Quản Lý Tài Khoản Người Dùng</h1>
+              <p>
+                Tìm kiếm, tạm khóa / mở khóa quyền truy cập hoặc xóa tài khoản
+                vi phạm.
+              </p>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="toolbar">
+              <input
+                type="text"
+                id="adminSearchInput"
+                placeholder="🔍 Tìm theo họ tên hoặc địa chỉ Gmail..."
+              />
+              <select id="adminStatusFilter">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="active">Đang hoạt động</option>
+                <option value="locked">Đang bị khóa</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Họ tên</th>
+                    <th>Gmail</th>
+                    <th>Hoạt động</th>
+                    <th>Trạng thái</th>
+                    <th>Ngày đăng ký</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="adminUserList"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-moments" class="admin-tab-panel">
+          <div class="dash-header">
+            <div>
+              <h1>Kiểm Duyệt Khoảnh Khắc Công Khai</h1>
+              <p>
+                Chỉ hiển thị các bài đăng đặt ở chế độ Công khai (ảnh Riêng tư
+                được bảo mật tuyệt đối).
+              </p>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="toolbar">
+              <input
+                type="text"
+                id="adminMomentSearch"
+                placeholder="🔍 Tìm bài đăng theo tên tác giả hoặc nội dung caption..."
+              />
+            </div>
+            <div id="publicMomentsModeration"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="../shared/storage.js"></script>
+    <script src="auth-admin.js"></script>
+  </body>
+</html>

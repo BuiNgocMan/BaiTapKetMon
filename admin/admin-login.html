@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cổng Đăng Nhập Admin — MyLife Manager</title>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <div class="admin-split">
+      <!-- Cột trái: Thương hiệu & Bảo mật -->
+      <section class="admin-brand-panel">
+        <a href="../index.html" class="admin-brand-top">
+          <div class="admin-logo-box">M</div>
+          <div>
+            <small>ADMINISTRATOR PORTAL</small>
+            <strong>MyLife Manager</strong>
+          </div>
+        </a>
+
+        <div class="admin-brand-body">
+          <span class="admin-shield-tag">🛡️ KHU VỰC QUẢN TRỊ VIÊN</span>
+          <h2>Trung Tâm Điều Hành &amp; Kiểm Duyệt Hệ Thống</h2>
+          <p>
+            Cổng truy cập dành riêng cho Quản trị viên để giám sát tài khoản
+            người dùng và kiểm duyệt nội dung chia sẻ công khai.
+          </p>
+
+          <div class="admin-perks">
+            <div class="perk-item">
+              👥 Quản lý danh sách, khóa / mở khóa tài khoản người dùng
+            </div>
+            <div class="perk-item">
+              📸 Kiểm duyệt &amp; gỡ bỏ các khoảnh khắc công khai vi phạm
+            </div>
+            <div class="perk-item">
+              🔒 Tôn trọng quyền riêng tư: Dữ liệu cá nhân được tách biệt
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-brand-footer">
+          © 2026 MyLife Manager — Cổng Quản Trị Hệ Thống
+        </div>
+      </section>
+
+      <!-- Cột phải: Form đăng nhập -->
+      <section class="admin-form-panel">
+        <div class="admin-form-box">
+          <h1>Đăng Nhập Admin</h1>
+          <p class="sub">
+            Sử dụng tài khoản Quản trị viên được cấp để truy cập
+          </p>
+
+          <form id="adminLoginForm" novalidate>
+            <div class="form-group">
+              <label for="adminEmail">Gmail Quản trị viên</label>
+              <input
+                type="email"
+                id="adminEmail"
+                placeholder="admin@gmail.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="adminPassword">Mật khẩu</label>
+              <input
+                type="password"
+                id="adminPassword"
+                placeholder="Nhập mật khẩu Admin..."
+                required
+              />
+            </div>
+
+            <div id="adminError" class="error-msg"></div>
+
+            <button type="submit" class="btn-admin-submit">
+              Truy cập trang Quản trị
+            </button>
+          </form>
+
+          <div class="portal-links">
+            <a href="../index.html">← Về trang chủ</a>
+            <a href="../auth/login.html">Sang cổng User →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="../shared/storage.js"></script>
+    <script src="auth-admin.js"></script>
+  </body>
+</html>

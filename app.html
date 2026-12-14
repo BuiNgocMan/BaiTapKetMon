@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Không Gian Cá Nhân — MyLife Manager</title>
+    <link rel="stylesheet" href="shared/app-layout.css" />
+    <link rel="stylesheet" href="schedule/schedule.css" />
+    <link rel="stylesheet" href="finance/finance.css" />
+    <link rel="stylesheet" href="moments/moments.css" />
+    <link rel="stylesheet" href="capsule/capsule.css" />
+  </head>
+  <body>
+    <header class="app-navbar">
+      <a href="index.html" class="app-brand">
+        <span class="app-brand-icon">M</span>
+        <span>MyLife Manager</span>
+      </a>
+
+      <nav class="app-nav-tabs">
+        <button
+          class="tab-btn active"
+          data-tab="schedule"
+          onclick="switchMainTab('schedule', this)"
+        >
+          📅 Lịch trình
+        </button>
+        <button
+          class="tab-btn"
+          data-tab="finance"
+          onclick="switchMainTab('finance', this)"
+        >
+          🐷 Sổ thu chi
+        </button>
+        <button
+          class="tab-btn"
+          data-tab="moments"
+          onclick="switchMainTab('moments', this)"
+        >
+          📸 Khoảnh khắc
+        </button>
+        <button
+          class="tab-btn"
+          data-tab="capsule"
+          onclick="switchMainTab('capsule', this)"
+        >
+          💌 Thư tương lai
+        </button>
+      </nav>
+
+      <div class="app-user-box">
+        <button
+          type="button"
+          class="btn-backup-tool"
+          onclick="handleExportBackup()"
+          title="Tải tệp sao lưu dữ liệu JSON"
+        >
+          💾 Sao lưu
+        </button>
+        <button
+          type="button"
+          class="btn-backup-tool"
+          onclick="triggerImportBackup()"
+          title="Khôi phục dữ liệu từ tệp JSON"
+        >
+          📂 Khôi phục
+        </button>
+        <input
+          type="file"
+          id="backupImportInput"
+          accept=".json,application/json"
+          hidden
+          onchange="handleImportBackupFile(event)"
+        />
+        <button
+          id="themeToggleBtn"
+          class="btn-theme-toggle"
+          onclick="toggleDarkMode()"
+          title="Đổi giao diện Sáng / Tối"
+        >
+          🌙 Tối
+        </button>
+        <span id="userWelcome" class="user-chip">👤 Người dùng</span>
+        <button class="btn-logout" onclick="userLogout()">Đăng xuất</button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div id="appSummaryStrip" class="app-summary-strip"></div>
+
+      <section id="view-schedule" class="module-view active">
+        <div class="gcal-shell">
+          <aside class="gcal-sidebar">
+            <button class="btn-create-event" onclick="openEventModal()">
+              ➕ Tạo sự kiện
+            </button>
+
+            <div class="gcal-side-block">
+              <div class="gcal-side-title">Lịch của tôi</div>
+            </div>
+
+            <div class="gcal-side-block" style="margin-bottom: 0">
+              <div class="gcal-side-title">Sắp diễn ra</div>
+              <div id="upcomingEventsBox" class="upcoming-list"></div>
+            </div>
+          </aside>
+
+          <div class="gcal-board">
+            <div class="gcal-toolbar">
+              <div class="gcal-controls">
+                <button class="gcal-btn" onclick="goCalToday()">Hôm nay</button>
+                <button class="gcal-btn" onclick="changeCalPeriod(-1)">
+                  ‹
+                </button>
+                <button class="gcal-btn" onclick="changeCalPeriod(1)">›</button>
+                <span id="gcalMonthTitle" class="gcal-month-title"
+                  >Tháng 12, 2026</span
+                >
+              </div>
+
+              <div class="gcal-right-tools">
+                <div class="view-switcher">
+                  <button
+                    class="view-sw-btn active"
+                    onclick="setCalViewMode('month', this)"
+                  >
+                    Tháng
+                  </button>
+                  <button
+                    class="view-sw-btn"
+                    onclick="setCalViewMode('week', this)"
+                  >
+                    Tuần
+                  </button>
+                  <button
+                    class="view-sw-btn"
+                    onclick="setCalViewMode('list', this)"
+                  >
+                    Danh sách
+                  </button>
+                </div>
+                <input
+                  type="text"
+                  id="gcalSearchInput"
+                  class="gcal-search"
+                  placeholder="🔍 Tìm lịch học, sự kiện..."
+                />
+              </div>
+            </div>
+
+            <div id="gcalBoardBody"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-finance" class="module-view">
+        <div class="fin-subnav">
+          <button
+            class="fin-sub-btn active"
+            onclick="switchFinSubTab('input', this)"
+          >
+            ✏️ Nhập vào
+          </button>
+          <button
+            class="fin-sub-btn"
+            onclick="switchFinSubTab('calendar', this)"
+          >
+            📅 Lịch thu chi
+          </button>
+          <button class="fin-sub-btn" onclick="switchFinSubTab('report', this)">
+            📊 Báo cáo (Tháng / Năm)
+          </button>
+        </div>
+
+        <div id="fin-panel-input" class="fin-panel active">
+          <div class="fin-card">
+            <div id="finEditBanner" class="fin-edit-banner">
+              <span>✏️ Đang chỉnh sửa giao dịch đã lưu</span>
+              <button
+                type="button"
+                class="btn-tx-del"
+                onclick="cancelEditFinance()"
+              >
+                Hủy sửa
+              </button>
+            </div>
+
+            <div id="finTypeToggle" class="seg-toggle">
+              <button
+                type="button"
+                class="seg-btn active"
+                onclick="setFinInputType('expense', this)"
+              >
+                Tiền chi
+              </button>
+              <button
+                type="button"
+                class="seg-btn"
+                onclick="setFinInputType('income', this)"
+              >
+                Tiền thu
+              </button>
+            </div>
+
+            <form id="finForm">
+              <div class="fin-row-input">
+                <label for="finDate">Ngày</label>
+                <div class="date-nav-wrap">
+                  <button
+                    type="button"
+                    class="date-step-btn"
+                    onclick="stepFinDate(-1)"
+                  >
+                    ‹
+                  </button>
+                  <input type="date" id="finDate" required />
+                  <button
+                    type="button"
+                    class="date-step-btn"
+                    onclick="stepFinDate(1)"
+                  >
+                    ›
+                  </button>
+                </div>
+              </div>
+
+              <div class="fin-row-input">
+                <label for="finNote">Ghi chú</label>
+                <input
+                  type="text"
+                  id="finNote"
+                  placeholder="VD: Ăn trưa, cà phê, tiền trọ..."
+                />
+              </div>
+
+              <div class="fin-row-input">
+                <label id="finAmountLabel" for="finAmount">Tiền chi</label>
+                <div class="amount-wrap">
+                  <input
+                    type="text"
+                    id="finAmount"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    maxlength="15"
+                    placeholder="0"
+                    required
+                  />
+                  <span class="amount-unit">đ</span>
+                </div>
+              </div>
+
+              <div class="quick-amt-bar">
+                <button
+                  type="button"
+                  class="quick-amt-chip"
+                  onclick="addQuickFinAmount(20000)"
+                >
+                  +20k
+                </button>
+                <button
+                  type="button"
+                  class="quick-amt-chip"
+                  onclick="addQuickFinAmount(50000)"
+                >
+                  +50k
+                </button>
+                <button
+                  type="button"
+                  class="quick-amt-chip"
+                  onclick="addQuickFinAmount(100000)"
+                >
+                  +100k
+                </button>
+                <button
+                  type="button"
+                  class="quick-amt-chip"
+                  onclick="addQuickFinAmount(500000)"
+                >
+                  +500k
+                </button>
+                <button
+                  type="button"
+                  class="quick-amt-chip"
+                  onclick="addQuickFinAmount(0)"
+                >
+                  Xóa số
+                </button>
+              </div>
+
+              <div class="cat-section-head">
+                <h3>Danh mục</h3>
+              </div>
+              <div id="finCatGrid" class="cat-grid"></div>
+
+              <button type="submit" id="finSubmitBtn" class="btn-fin-submit">
+                Nhập khoản chi
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div id="fin-panel-calendar" class="fin-panel">
+          <div class="fin-card">
+            <div class="period-bar">
+              <button class="date-step-btn" onclick="stepFinCalMonth(-1)">
+                ‹
+              </button>
+              <span id="finCalPeriodTitle" class="period-title">12/2026</span>
+              <button class="date-step-btn" onclick="stepFinCalMonth(1)">
+                ›
+              </button>
+            </div>
+
+            <div
+              style="
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                overflow: hidden;
+              "
+            >
+              <div class="fin-cal-weekdays">
+                <div>T2</div>
+                <div>T3</div>
+                <div>T4</div>
+                <div>T5</div>
+                <div>T6</div>
+                <div>T7</div>
+                <div>CN</div>
+              </div>
+              <div id="finCalGrid" class="fin-cal-grid"></div>
+            </div>
+
+            <div id="finCalSummary" class="fin-summary-3"></div>
+            <div id="finCalTxList"></div>
+          </div>
+        </div>
+
+        <div id="fin-panel-report" class="fin-panel">
+          <div class="fin-card">
+            <div id="finRepScopeToggle" class="seg-toggle">
+              <button
+                type="button"
+                class="seg-btn active"
+                onclick="setFinRepScope('month', this)"
+              >
+                Hàng Tháng
+              </button>
+              <button
+                type="button"
+                class="seg-btn"
+                onclick="setFinRepScope('year', this)"
+              >
+                Hàng Năm
+              </button>
+            </div>
+
+            <div class="period-bar">
+              <button class="date-step-btn" onclick="stepFinRepPeriod(-1)">
+                ‹
+              </button>
+              <span id="finRepPeriodTitle" class="period-title">12/2026</span>
+              <button class="date-step-btn" onclick="stepFinRepPeriod(1)">
+                ›
+              </button>
+            </div>
+
+            <div id="finRepSummary" class="fin-summary-3"></div>
+
+            <div id="finRepTypeTabs" class="report-tabs">
+              <button
+                type="button"
+                class="rep-tab-btn active"
+                onclick="setFinRepType('expense', this)"
+              >
+                Chi tiêu
+              </button>
+              <button
+                type="button"
+                class="rep-tab-btn"
+                onclick="setFinRepType('income', this)"
+              >
+                Thu nhập
+              </button>
+            </div>
+
+            <div class="donut-wrapper">
+              <div id="finDonutChart" class="donut-chart">
+                <div class="donut-hole">
+                  <small id="finDonutLabel">Tổng chi tiêu</small>
+                  <strong id="finDonutTotal">0đ</strong>
+                </div>
+              </div>
+            </div>
+
+            <div id="finRepBreakdown"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-moments" class="module-view"></section>
+
+      <section id="view-capsule" class="module-view">
+        <div class="capsule-shell">
+          <div class="capsule-composer">
+            <div class="capsule-composer-head">
+              <h2>💌 Viết Thư Gửi Tương Lai</h2>
+              <p>
+                Ghi lại mục tiêu, ước mơ hoặc lời nhắn cho bản thân và niêm
+                phong đến đúng ngày hẹn mở.
+              </p>
+            </div>
+
+            <form id="capsuleForm">
+              <div class="cap-group">
+                <label for="capTitle">Tiêu đề bức thư</label>
+                <input
+                  type="text"
+                  id="capTitle"
+                  placeholder="VD: Gửi tôi sau khi tốt nghiệp..."
+                  maxlength="100"
+                  required
+                />
+              </div>
+
+              <div class="cap-group">
+                <label for="capUnlockDate">Ngày mở khóa bức thư</label>
+                <input type="date" id="capUnlockDate" required />
+              </div>
+
+              <div class="cap-group">
+                <label>Cảm xúc lúc viết</label>
+                <div class="mood-picker">
+                  <button
+                    type="button"
+                    class="mood-opt active"
+                    onclick="selectCapsuleMood('😊 Hạnh phúc', this)"
+                  >
+                    😊 Hạnh phúc
+                  </button>
+                  <button
+                    type="button"
+                    class="mood-opt"
+                    onclick="selectCapsuleMood('🚀 Quyết tâm', this)"
+                  >
+                    🚀 Quyết tâm
+                  </button>
+                  <button
+                    type="button"
+                    class="mood-opt"
+                    onclick="selectCapsuleMood('😌 Bình yên', this)"
+                  >
+                    😌 Bình yên
+                  </button>
+                  <button
+                    type="button"
+                    class="mood-opt"
+                    onclick="selectCapsuleMood('💭 Suy tư', this)"
+                  >
+                    💭 Suy tư
+                  </button>
+                </div>
+              </div>
+
+              <div class="cap-group">
+                <label for="capContent">Nội dung bức thư</label>
+                <textarea
+                  id="capContent"
+                  placeholder="Viết những điều bạn muốn nhắn gửi cho chính mình..."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn-seal-letter">
+                🔒 Niêm phong &amp; Gửi đi
+              </button>
+            </form>
+          </div>
+
+          <div>
+            <div class="capsule-vault-bar">
+              <div class="capsule-filter-tabs">
+                <button
+                  type="button"
+                  class="cap-filter-btn active"
+                  onclick="setCapsuleFilter('all', this)"
+                >
+                  Tất cả
+                </button>
+                <button
+                  type="button"
+                  class="cap-filter-btn"
+                  onclick="setCapsuleFilter('locked', this)"
+                >
+                  🔒 Đang niêm phong
+                </button>
+                <button
+                  type="button"
+                  class="cap-filter-btn"
+                  onclick="setCapsuleFilter('ready', this)"
+                >
+                  ✨ Đã đến ngày mở
+                </button>
+              </div>
+              <span
+                id="capsuleCountText"
+                style="
+                  font-size: 0.84rem;
+                  font-weight: 700;
+                  color: var(--muted);
+                "
+                >0 bức thư</span
+              >
+            </div>
+
+            <div id="capsuleGrid" class="capsule-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div
+      id="gcalModal"
+      class="gcal-modal-overlay"
+      onclick="if (event.target === this) closeEventModal();"
+    >
+      <div class="gcal-modal">
+        <div class="gcal-modal-head">
+          <h3 id="modalTitle">➕ Tạo sự kiện mới</h3>
+          <button type="button" class="btn-close-x" onclick="closeEventModal()">
+            ×
+          </button>
+        </div>
+
+        <form id="eventForm">
+          <div class="m-group">
+            <label for="evTitle">Tiêu đề sự kiện</label>
+            <input
+              type="text"
+              id="evTitle"
+              placeholder="VD: Học Lập trình Web, Nộp bài tập..."
+              required
+            />
+          </div>
+
+          <div class="m-row">
+            <div class="m-group">
+              <label for="evDate">Ngày</label>
+              <input type="date" id="evDate" required />
+            </div>
+            <div class="m-group">
+              <label for="evCategory">Nhóm lịch</label>
+              <select id="evCategory"></select>
+            </div>
+          </div>
+
+          <div class="m-row">
+            <div class="m-group">
+              <label for="evStart">Giờ bắt đầu</label>
+              <input type="time" id="evStart" required />
+            </div>
+            <div class="m-group">
+              <label for="evEnd">Giờ kết thúc</label>
+              <input type="time" id="evEnd" />
+            </div>
+          </div>
+
+          <div class="m-group">
+            <label for="evLocation">Địa điểm</label>
+            <input
+              type="text"
+              id="evLocation"
+              placeholder="VD: Phòng A302, Thư viện..."
+            />
+          </div>
+
+          <div class="m-group">
+            <label for="evNote">Ghi chú thêm</label>
+            <textarea
+              id="evNote"
+              rows="2"
+              placeholder="Nội dung cần chuẩn bị..."
+            ></textarea>
+          </div>
+
+          <div class="m-actions">
+            <div style="display: flex; gap: 6px">
+              <button
+                type="button"
+                id="btnToggleDoneEvent"
+                class="btn-done-toggle"
+                onclick="toggleDoneCurrentEvent()"
+              >
+                ✓ Hoàn thành
+              </button>
+              <button
+                type="button"
+                id="btnDeleteEvent"
+                class="btn-del-ev"
+                onclick="deleteCurrentEvent()"
+              >
+                Xóa
+              </button>
+            </div>
+            <button type="submit" class="btn-save">Lưu sự kiện</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div
+      id="finCatModal"
+      class="gcal-modal-overlay"
+      onclick="if (event.target === this) closeCatModal();"
+    >
+      <div class="gcal-modal">
+        <div class="gcal-modal-head">
+          <h3 id="catModalTitle">⚙️ Quản lý danh mục</h3>
+          <button type="button" class="btn-close-x" onclick="closeCatModal()">
+            ×
+          </button>
+        </div>
+
+        <form
+          id="addCatForm"
+          style="
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+            align-items: center;
+          "
+        >
+          <input
+            type="color"
+            id="newCatColor"
+            value="#ec4899"
+            title="Chọn màu cho danh mục"
+            style="
+              width: 42px;
+              height: 38px;
+              border: 1.5px solid var(--border);
+              border-radius: 9px;
+              padding: 2px;
+              background: var(--input-bg);
+              cursor: pointer;
+            "
+          />
+          <input
+            type="text"
+            id="newCatIcon"
+            placeholder="Icon"
+            value="🧋"
+            style="
+              width: 58px;
+              text-align: center;
+              padding: 9px 6px;
+              border: 1.5px solid var(--border);
+              border-radius: 9px;
+              background: var(--input-bg);
+              color: var(--text);
+              font-size: 1.1rem;
+            "
+          />
+          <input
+            type="text"
+            id="newCatName"
+            placeholder="Tên danh mục mới..."
+            required
+            style="
+              flex: 1;
+              padding: 9px;
+              border: 1.5px solid var(--border);
+              border-radius: 9px;
+              background: var(--input-bg);
+              color: var(--text);
+            "
+          />
+          <button type="submit" class="btn-save" style="padding: 9px 14px">
+            Thêm
+          </button>
+        </form>
+
+        <div class="icon-picker-label">Chọn nhanh icon đề cử:</div>
+        <div id="iconPickerGrid" class="icon-picker-grid"></div>
+        <div id="catMgrList" class="cat-mgr-list"></div>
+      </div>
+    </div>
+
+    <div
+      id="readCapsuleModal"
+      class="gcal-modal-overlay"
+      onclick="if (event.target === this) closeReadCapsuleModal();"
+    >
+      <div class="gcal-modal" style="max-width: 520px">
+        <div class="gcal-modal-head">
+          <h3 id="readCapTitle">💌 Bức thư từ quá khứ</h3>
+          <button
+            type="button"
+            class="btn-close-x"
+            onclick="closeReadCapsuleModal()"
+          >
+            ×
+          </button>
+        </div>
+        <div
+          id="readCapMeta"
+          style="font-size: 0.82rem; color: var(--muted)"
+        ></div>
+        <div id="readCapBody" class="letter-paper"></div>
+        <div style="text-align: right">
+          <button
+            type="button"
+            class="btn-save"
+            onclick="closeReadCapsuleModal()"
+          >
+            Đóng thư
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="shared/storage.js"></script>
+    <script src="schedule/schedule.js"></script>
+    <script src="finance/finance.js"></script>
+    <script src="moments/moments.js"></script>
+    <script src="capsule/capsule.js"></script>
+    <script>
+      function applySavedTheme() {
+        const isDark = localStorage.getItem("mylife_theme") === "dark";
+        document.body.classList.toggle("dark-mode", isDark);
+        const btn = document.getElementById("themeToggleBtn");
+        if (btn) btn.textContent = isDark ? "☀️ Sáng" : "🌙 Tối";
+      }
+
+      function toggleDarkMode() {
+        const isDark = document.body.classList.toggle("dark-mode");
+        localStorage.setItem("mylife_theme", isDark ? "dark" : "light");
+        const btn = document.getElementById("themeToggleBtn");
+        if (btn) btn.textContent = isDark ? "☀️ Sáng" : "🌙 Tối";
+      }
+
+      function switchMainTab(tabName, btnEl) {
+        document
+          .querySelectorAll(".module-view")
+          .forEach((v) => v.classList.remove("active"));
+        document
+          .querySelectorAll(".tab-btn")
+          .forEach((b) => b.classList.remove("active"));
+
+        const view = document.getElementById(`view-${tabName}`);
+        if (view) view.classList.add("active");
+
+        const targetBtn =
+          btnEl || document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
+        if (targetBtn) targetBtn.classList.add("active");
+
+        sessionStorage.setItem("mylife_active_tab", tabName);
+
+        if (tabName === "schedule" && typeof renderCalendar === "function")
+          renderCalendar();
+        if (
+          tabName === "finance" &&
+          typeof renderFinanceCalendar === "function"
+        ) {
+          renderFinanceCalendar();
+          renderFinanceReport();
+        }
+        if (tabName === "moments" && typeof renderMoments === "function")
+          renderMoments();
+        if (tabName === "capsule" && typeof renderCapsules === "function")
+          renderCapsules();
+      }
+
+      function refreshDashboardSummary() {
+        const strip = document.getElementById("appSummaryStrip");
+        const session = validateUserSession();
+        if (!strip || !session) return;
+
+        const data = getUserData(session.email);
+        const today = todayISO();
+        const monthPrefix = today.slice(0, 7);
+
+        const todaySchedules = (data.schedules || []).filter(
+          (s) => s.date === today,
+        );
+        const pendingToday = todaySchedules.filter((s) => !s.done).length;
+
+        const monthTxs = (data.finances || []).filter((t) =>
+          String(t.date || "").startsWith(monthPrefix),
+        );
+        const monthInc = monthTxs
+          .filter((t) => t.type === "income")
+          .reduce((s, t) => s + Number(t.amount || 0), 0);
+        const monthExp = monthTxs
+          .filter((t) => t.type === "expense")
+          .reduce((s, t) => s + Number(t.amount || 0), 0);
+        const monthNet = monthInc - monthExp;
+
+        const allMoments = safeJsonParse(
+          localStorage.getItem("mylife_all_moments"),
+          [],
+        );
+        const publicCount = allMoments.filter(
+          (m) => m.privacy === "public",
+        ).length;
+
+        const capsules = Array.isArray(data.capsules) ? data.capsules : [];
+        const readyCaps = capsules.filter((c) => c.unlockDate <= today).length;
+        const lockedCaps = capsules.length - readyCaps;
+
+        const absFormatted = String(Math.abs(Math.round(monthNet))).replace(
+          /\B(?=(\d{3})+(?!\d))/g,
+          ".",
+        );
+        const netText = `${monthNet >= 0 ? "+" : "-"}${absFormatted}đ`;
+
+        strip.innerHTML = `
+          <div class="summary-pill-card" onclick="switchMainTab('schedule')">
+            <div class="summary-pill-icon" style="background:rgba(0,101,255,0.12);">📅</div>
+            <div class="summary-pill-info">
+              <small>Lịch trình hôm nay</small>
+              <strong>${pendingToday} việc chưa xong / ${todaySchedules.length} lịch</strong>
+            </div>
+          </div>
+          <div class="summary-pill-card" onclick="switchMainTab('finance')">
+            <div class="summary-pill-icon" style="background:rgba(16,185,129,0.14);">🐷</div>
+            <div class="summary-pill-info">
+              <small>Số dư tháng ${today.slice(5, 7)}/${today.slice(0, 4)}</small>
+              <strong style="color:${monthNet >= 0 ? "var(--success)" : "var(--danger)"};">${netText}</strong>
+            </div>
+          </div>
+          <div class="summary-pill-card" onclick="switchMainTab('moments')">
+            <div class="summary-pill-icon" style="background:rgba(236,72,153,0.14);">📸</div>
+            <div class="summary-pill-info">
+              <small>Khoảnh khắc cộng đồng</small>
+              <strong>${publicCount} bài chia sẻ công khai</strong>
+            </div>
+          </div>
+          <div class="summary-pill-card" onclick="switchMainTab('capsule')">
+            <div class="summary-pill-icon" style="background:rgba(139,92,246,0.14);">💌</div>
+            <div class="summary-pill-info">
+              <small>Hộp thư tương lai</small>
+              <strong>${readyCaps} sẵn sàng • ${lockedCaps} niêm phong</strong>
+            </div>
+          </div>
+        `;
+      }
+
+      function handleExportBackup() {
+        const session = validateUserSession();
+        if (!session) return;
+        exportMyLifeBackup(session.email);
+      }
+
+      function triggerImportBackup() {
+        const inp = document.getElementById("backupImportInput");
+        if (inp) {
+          inp.value = "";
+          inp.click();
+        }
+      }
+
+      function handleImportBackupFile(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const session = validateUserSession();
+        if (!session) return;
+        importMyLifeBackup(session.email, file, () => {
+          if (typeof renderScheduleCategories === "function")
+            renderScheduleCategories();
+          if (typeof syncEventCategorySelect === "function")
+            syncEventCategorySelect();
+          if (typeof renderCalendar === "function") renderCalendar();
+          if (typeof renderFinanceCategories === "function")
+            renderFinanceCategories();
+          if (typeof renderFinanceCalendar === "function")
+            renderFinanceCalendar();
+          if (typeof renderFinanceReport === "function") renderFinanceReport();
+          if (typeof renderMoments === "function") renderMoments();
+          if (typeof renderCapsules === "function") renderCapsules();
+          refreshDashboardSummary();
+        });
+      }
+
+      function userLogout() {
+        showConfirm(
+          "Bạn có muốn đăng xuất khỏi tài khoản hiện tại không?",
+          () => {
+            localStorage.removeItem(USER_SESSION_KEY);
+            sessionStorage.removeItem("mylife_active_tab");
+            window.location.href = "auth/login.html";
+          },
+          "Đăng xuất tài khoản",
+        );
+      }
+
+      (async function bootstrapApp() {
+        applySavedTheme();
+        await initDefaultAccounts();
+
+        const session = validateUserSession();
+        if (!session) {
+          window.location.href = "auth/login.html";
+          return;
+        }
+
+        document.getElementById("userWelcome").textContent =
+          `👤 ${session.name}`;
+        initScheduleModule();
+        initFinanceModule();
+        initMomentsModule();
+        initCapsuleModule();
+        refreshDashboardSummary();
+
+        const savedTab = sessionStorage.getItem("mylife_active_tab");
+        if (
+          savedTab &&
+          ["schedule", "finance", "moments", "capsule"].includes(savedTab)
+        ) {
+          switchMainTab(savedTab);
+        }
+      })();
+    </script>
+  </body>
+</html>

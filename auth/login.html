@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng Nhập — MyLife Manager</title>
+    <link rel="stylesheet" href="auth.css" />
+  </head>
+  <body>
+    <div class="split-page">
+      <!-- Nửa trái: Giới thiệu thương hiệu & tính năng -->
+      <aside class="brand-panel">
+        <a href="../index.html" class="brand-top">
+          <div class="brand-logo-box">M</div>
+          <div>
+            <small>MYLIFE MANAGER</small>
+            <strong>Quản Lý Cuộc Sống</strong>
+          </div>
+        </a>
+
+        <div class="brand-content">
+          <span class="brand-tag">✨ Nền tảng cá nhân toàn diện</span>
+          <h2>Chào mừng bạn quay lại không gian riêng của mình</h2>
+          <p>
+            Đăng nhập bằng Gmail để tiếp tục theo dõi lịch trình, quản lý thu
+            chi và lưu giữ những khoảnh khắc đáng nhớ mỗi ngày.
+          </p>
+
+          <div class="feature-pills">
+            <div class="f-pill">
+              <span>📅</span>
+              <strong>Lịch trình thông minh</strong>
+              <small>Thời khóa biểu trực quan chuẩn Google Calendar</small>
+            </div>
+            <div class="f-pill">
+              <span>🐷</span>
+              <strong>Sổ Thu Chi cá nhân</strong>
+              <small>Phân loại icon sinh động, kiểm soát số dư</small>
+            </div>
+            <div class="f-pill">
+              <span>📸</span>
+              <strong>Khoảnh khắc</strong>
+              <small>Chia sẻ Công khai hoặc lưu Chỉ mình tôi</small>
+            </div>
+            <div class="f-pill">
+              <span>💌</span>
+              <strong>Thư gửi tương lai</strong>
+              <small>Niêm phong lời nhắn đến đúng ngày mở khóa</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="brand-footer">
+          🔒 Dữ liệu tài khoản được bảo vệ bằng mã hóa SHA-256 • Sinh viên: Bùi
+          Ngọc Mẫn (241A010883)
+        </div>
+      </aside>
+
+      <!-- Nửa phải: Form Đăng nhập -->
+      <main class="form-panel">
+        <div class="form-box">
+          <div class="auth-header">
+            <h1>Đăng Nhập</h1>
+            <p>Nhập Gmail và mật khẩu đã đăng ký để truy cập hệ thống</p>
+          </div>
+
+          <form id="userLoginForm" novalidate>
+            <div class="form-group">
+              <label for="loginEmail">Địa chỉ Gmail</label>
+              <input
+                type="email"
+                id="loginEmail"
+                placeholder="tenban@gmail.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Mật khẩu</label>
+              <input
+                type="password"
+                id="loginPassword"
+                placeholder="Nhập mật khẩu..."
+                required
+              />
+            </div>
+
+            <div id="loginError" class="error-msg"></div>
+            <button type="submit" class="btn btn-primary">
+              Đăng nhập ngay
+            </button>
+          </form>
+
+          <div class="auth-footer">
+            Chưa có tài khoản? <a href="register.html">Đăng ký miễn phí</a>
+          </div>
+          <div class="portal-switch">
+            <a href="../index.html">← Về Trang chủ</a>
+            <a href="../admin/admin-login.html">🛡️ Cổng Admin →</a>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="../shared/storage.js"></script>
+    <script src="auth-user.js"></script>
+  </body>
+</html>
